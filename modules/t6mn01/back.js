@@ -158,6 +158,41 @@ try {
   // Üst şerit ve çekmece listesi kalır — masaüstü yerleşimi onların kutusuna göre oturmuş.
   if (!langhtml) html = html.replace(/<details class="modulex-lang-top">[\s\S]*?<\/details>\s*/, "");
   html = html.replace(new RegExp("{{langhtml}}", "g"), langhtml);
+  // Klasik düzende üst bant CTA'sı (25 Kas 2026, isteğe bağlı): ctaText {dil:metin} + ctaHref (tel: · mailto: · http(s) · slug) ikisi de
+  // doluysa üst bantta (dil çiplerinin solunda) ve mobil çekmecenin altında bağlantı; tek dilli sitede de üst bant bu yüzden görünür.
+  // Boşsa hiçbir şey eklenmez → klasik çıktı aynen. Kompakt düzen kendi CTA'sını aşağıda basar (orada değişiklik yok).
+  if (json.desing && json.desing.duzen !== "kompakt") {
+    var m2uD = json.desing;
+    var m2uMetin = m2uD.ctaText == null ? "" : (typeof m2uD.ctaText === "object" ? (m2uD.ctaText[json.lang] || m2uD.ctaText.tr || m2uD.ctaText.en || "") : String(m2uD.ctaText));
+    m2uMetin = String(m2uMetin).trim();
+    var m2uHedef = String(m2uD.ctaHref == null ? "" : m2uD.ctaHref).trim();
+    if (m2uMetin && m2uHedef && /^[^"<>\s]*$/.test(m2uHedef)) {
+      var m2uEsc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+      var m2uTel = /^tel:/i.test(m2uHedef);
+      var m2uDis = /^https?:\/\//i.test(m2uHedef);
+      var m2uHref = m2uTel || /^mailto:/i.test(m2uHedef) || m2uDis ? m2uHedef : wxLangInternalHref(m2uHedef.replace(/^\/+|\/+$/g, ""));
+      var m2uIkon = m2uTel ? "call" : (/^mailto:/i.test(m2uHedef) ? "mail" : "arrow_forward");
+      var m2uA = function (sinif) {
+        return '<a class="' + sinif + '" href="' + m2uEsc(m2uHref) + '"' + (m2uTel ? ' dir="ltr"' : "") + (m2uDis ? ' target="_blank" rel="noopener"' : "") +
+          '><span class="material-symbols-outlined" aria-hidden="true">' + m2uIkon + "</span><span>" + m2uEsc(m2uMetin) + "</span></a>";
+      };
+      html = html.replace('<div class="modulextitle">', '<div class="modulextitle m2u-var">')
+        .replace('<div class="modulextitlebodylang">', function () { return m2uA("m2u-cta") + '<div class="modulextitlebodylang">'; })
+        .replace('<div class="modulexlanguages-mobile">', function () { return m2uA("m2u-cta m2u-cta-cekmece") + '<div class="modulexlanguages-mobile">'; });
+      html += "<style>" +
+        ".modulextitle.m2u-var{display:flex!important;background:--bgcolor--;border-bottom:1px solid color-mix(in srgb,--color-- 14%,transparent)}" +
+        ".m2u-var .modulextitlebody{justify-content:space-between;align-items:center;gap:12px;padding:6px 0}" +
+        ".m2u-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:--color--!important;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.02em}" +
+        ".m2u-cta .material-symbols-outlined{font-size:18px;line-height:1;color:--activebgcolor--}" +
+        ".m2u-cta:hover span:last-child{text-decoration:underline}" +
+        ".m2u-cta:focus-visible{outline:2px solid currentColor;outline-offset:2px}" +
+        ".m2u-cta-cekmece{display:none}" +
+        "@media screen and (min-width:1025px){.modulextitle.m2u-var{margin-bottom:0}}" +
+        "@media screen and (max-width:1024px){.m2u-var .modulextitlebody{justify-content:center;width:calc(100% - 20px);padding:2px 10px}" +
+        ".m2u-cta-cekmece{display:flex;justify-content:center;min-height:48px;margin:12px auto 0;padding:0 20px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:10px}}" +
+        "</style>";
+    }
+  }
   // Dil çipi logo bandındadır, zemini menü zemini değil sayfa zeminidir: varsayılan (boş / currentColor) modül renklerinden okunanı seçer (2 Kas 2026).
   // Elle verilen langcolor aynen kalır; tek dilde çip yok, çıktı değişmez. CF dinamik render'da wmOkunurRenk yok → eski currentColor.
   var m2LangRenk = json.desing ? json.desing.langcolor : "";

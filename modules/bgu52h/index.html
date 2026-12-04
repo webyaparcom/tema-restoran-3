@@ -31,6 +31,10 @@
     .moduleimg > img {
       width: 100%;
       max-width: --imgwidth--;
+      /* 20 Kas 2026: logo oranı koruması (rapor ARASTIRMA-FOOTER-KOYU § 1) — kutu daralırsa basılmaz, sığdırılır */
+      height: auto;
+      object-fit: contain;
+      flex-shrink: 0;
     }
   
     .footer {

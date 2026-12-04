@@ -991,16 +991,7 @@
     }
   }
 
-  /* 8 Kas 2026: logo gorseli acik zemin icin cizilmis (koyu yazi, saydam); koyu modda koyu header uzerinde kayboluyordu.
-     Koyu modda acik plaka; bilerek acik logolar (logo-acik) haric. */
-  @media (prefers-color-scheme: dark) {
-    .modulexbodylogo:not([src*="acik"]) {
-      background: #ffffff;
-      padding: 4px 10px;
-      border-radius: 8px;
-      box-sizing: content-box;
-    }
-  }
+  /* 25 Kas 2026 (kullanıcı kuralı): üst menü logosunun etrafında plaka/kenarlık/dolgu olmaz — koyu modda da. */
 
   /* Mobil uygulama kuralı (12 Kas 2026): dokunma hedefleri >= 48px (yalnız <=1024px; referans modülün görünümü/çekmece yönü aynı) */
   @media (max-width: 1024px) {

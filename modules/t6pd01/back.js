@@ -152,6 +152,21 @@ if (descImgFile === "" && page["id"]) {
   descImgFile = "index.webp";
 }
 
+/* 3 Ara 2026 (kırık taraması #23, g-20261203-9dd0): görseli olmayan sayfada (kurumsal metin sayfaları: gizlilik, künye, misyon …)
+   varsayılan index.webp basılıyordu → /page/<id>/index.webp 404 + boş medya sütunu. Yerel/CI render'da dosya sitenin
+   page/<id>/ klasöründe yoksa medya sütunu çizilmez. Dosya sistemi yoksa (CF dinamik render) eski davranış. */
+if (descImgFile !== "" && page["id"] && /^[^\/\\]+$/.test(descImgFile) && /^[A-Za-z0-9_-]+$/.test(String(page["id"]))) {
+  try {
+    if (typeof fsSync !== "undefined" && fsSync && typeof webDir === "string" && webDir && path && path.join) {
+      if (!fsSync.existsSync(path.join(webDir, "page", String(page["id"]), descImgFile))) {
+        descImgFile = "";
+      }
+    }
+  } catch (e) {
+    /* denetlenemedi → eski davranış */
+  }
+}
+
 var hasDescImage = descImgFile !== "";
 
 /** Sag sutun: kisa aciklama (description) */

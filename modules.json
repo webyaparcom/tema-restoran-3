@@ -228,6 +228,33 @@
         "olcuNote": {
           "tr": "Standart üretim referans ölçüsüdür; proje bazında özelleştirilebilir.",
           "en": "Standard production reference; customizable per project."
+        },
+        "stil": "kenar-cizgili",
+        "ui": {
+          "tr": {
+            "home": "Anasayfa",
+            "products": "Sayfalar",
+            "quote": "Rezervasyon",
+            "whatsapp": "WhatsApp",
+            "prev": "Önceki",
+            "next": "Sonraki"
+          },
+          "en": {
+            "home": "Home",
+            "products": "Pages",
+            "quote": "Reservation",
+            "whatsapp": "WhatsApp",
+            "prev": "Previous",
+            "next": "Next"
+          },
+          "ar": {
+            "home": "الرئيسية",
+            "products": "الصفحات",
+            "quote": "الحجز",
+            "whatsapp": "واتساب",
+            "prev": "السابق",
+            "next": "التالي"
+          }
         }
       },
       "version": "1.0.0",
@@ -288,7 +315,7 @@
       "icon": "dashboard",
       "desing": {
         "img": "restoran-mekan-2.webp",
-        "bgcolor": "var(--mx-site-bg, #ffffff)",
+        "bgcolor": "var(--mx-site-surface-2, #ececea)",
         "name": {
           "tr": "Tarlanın yazdığı menü",
           "en": "A menu written by the field",
@@ -646,7 +673,8 @@
         "accentInk": "color-mix(in srgb, var(--mx-site-primary, #2563eb) 70%, var(--mx-site-text, #111318))",
         "vurguBg": "var(--mx-site-primary, #2563eb)",
         "vurguText": "var(--mx-site-primary-contrast, #ffffff)",
-        "logoH": "44px"
+        "logoH": "44px",
+        "logoimg": ""
       },
       "data": [],
       "id": "jv3a1b",
@@ -3424,7 +3452,7 @@
       "local": "body",
       "desing": {
         "img": "restoran-menu-corba.webp",
-        "bgcolor": "var(--mx-site-bg, #ffffff)",
+        "bgcolor": "var(--mx-site-surface-2, #ececea)",
         "stil": "ikon-liste",
         "name": {
           "tr": "Alerjen bilgisi",
@@ -3794,9 +3822,9 @@
     {
       "name": "Alt Harita Kartı — adres odaklı, yol tarifli footer",
       "desing": {
-        "bgcolor": "var(--mx-site-surface, #f6f7f9)",
-        "color": "var(--mx-site-text, #111318)",
-        "accent": "var(--mx-site-primary, #2563eb)",
+        "bgcolor": "var(--mx-site-primary, #2E5E4E)",
+        "color": "var(--mx-site-primary-contrast, #ffffff)",
+        "accent": "var(--mx-site-primary-contrast, #ffffff)",
         "rightsText": {
           "tr": "Tüm hakları saklıdır.",
           "en": "All rights reserved.",

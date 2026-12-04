@@ -61,3 +61,19 @@ if (mapStil === "yan-bilgi") {
 }
 html = html.replace(new RegExp("{{badgehtml}}", "g"), mapBadgeHtml);
 html = html.replace(new RegExp("{{infohtml}}", "g"), mapInfoHtml);
+
+/* Kırık taraması #2 (3 Ara 2026, g-20261203-9dd0): kök <a href="--externalUrl--" target="_blank">; externalUrl boşken
+   href="" basılıyordu → aynı sayfayı yeni sekmede açan hedefsiz bağlantı. Boşsa adresten Google Haritalar araması türet;
+   adres de yoksa kökü bağlantısız <div> yap (ölü düğme kalmaz). Dolu externalUrl'de HTML değişmez. */
+var mapDisUrl = json.desing && json.desing.externalUrl != null ? String(mapPick(json.desing.externalUrl)).trim() : "";
+if (!mapDisUrl) {
+  if (mapAddress) {
+    html = html.replace('href="--externalUrl--"', 'href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(mapAddress) + '" rel="noopener"');
+  } else {
+    html = html.replace(/<a href="--externalUrl--" target="_blank"/, '<div role="img" aria-label="' + mapEsc(mapAddress || mapPick(json.desing.badgeText) || "map") + '"');
+    var mapSonA = html.lastIndexOf("</a>");
+    if (mapSonA >= 0) {
+      html = html.slice(0, mapSonA) + "</div>" + html.slice(mapSonA + 4);
+    }
+  }
+}
